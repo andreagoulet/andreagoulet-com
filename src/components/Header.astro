@@ -1,0 +1,113 @@
+---
+const currentPath = Astro.url.pathname;
+
+const programs = [
+  { name: "Creating an Agile Culture", href: "/creating-an-agile-culture/" },
+  { name: "Collaborative Communication", href: "/collaborative-communication/" },
+  { name: "Scale Without Chaos", href: "/scale-without-chaos/" },
+  { name: "Productive Conflict", href: "/productive-conflict/" },
+  { name: "Debugging Human Systems", href: "/debugging-human-systems/" },
+  { name: "Leading Through Change", href: "/leading-through-change/" },
+];
+
+const navItems = [
+  { name: "About", href: "/about/" },
+  { name: "Approach", href: "/approach/" },
+  { name: "Programs", href: "/programs/", children: programs },
+  { name: "Contact", href: "/contact/" },
+];
+---
+
+<header id="site-header" class="fixed top-0 left-0 right-0 z-50 bg-teal transition-colors duration-300">
+  <div class="max-w-[1280px] mx-auto flex items-center justify-between px-8 py-4">
+    <a href="/" class="text-black no-underline">
+      <h1 class="text-2xl font-semibold tracking-wide m-0">Andrea Goulet</h1>
+    </a>
+
+    <nav class="hidden lg:flex items-center gap-6">
+      {navItems.map((item) => (
+        <div class="relative group">
+          <a
+            href={item.href}
+            class:list={[
+              "text-sm font-semibold uppercase tracking-[0.1em] no-underline transition-colors duration-200 py-2",
+              currentPath === item.href ? "text-teal" : "text-black hover:text-navy",
+            ]}
+          >
+            {item.name}
+          </a>
+          {item.children && (
+            <div class="absolute top-full left-0 bg-white shadow-lg rounded min-w-[260px] opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 pt-2">
+              {item.children.map((child) => (
+                <a
+                  href={child.href}
+                  class="block px-5 py-3 text-sm text-black no-underline hover:bg-light-gray transition-colors duration-150"
+                >
+                  {child.name}
+                </a>
+              ))}
+            </div>
+          )}
+        </div>
+      ))}
+    </nav>
+
+    <!-- Mobile menu button -->
+    <button id="mobile-menu-btn" class="lg:hidden text-black" aria-label="Toggle menu">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- Mobile menu -->
+  <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-gray/20">
+    <div class="px-8 py-4 flex flex-col gap-3">
+      {navItems.map((item) => (
+        <>
+          <a
+            href={item.href}
+            class="text-sm font-semibold uppercase tracking-[0.1em] text-navy no-underline py-2"
+          >
+            {item.name}
+          </a>
+          {item.children && item.children.map((child) => (
+            <a
+              href={child.href}
+              class="text-sm text-navy no-underline py-1 pl-4"
+            >
+              {child.name}
+            </a>
+          ))}
+        </>
+      ))}
+    </div>
+  </div>
+</header>
+
+<!-- Spacer to account for fixed header -->
+<div class="h-[72px]"></div>
+
+<script>
+  // Sticky header: change bg on scroll
+  const header = document.getElementById('site-header');
+  const links = header?.querySelectorAll('nav a:not(.group-hover\\:opacity-100 a)');
+
+  window.addEventListener('scroll', () => {
+    if (!header) return;
+    if (window.scrollY > 50) {
+      header.classList.remove('bg-teal');
+      header.classList.add('bg-white', 'shadow-md');
+    } else {
+      header.classList.remove('bg-white', 'shadow-md');
+      header.classList.add('bg-teal');
+    }
+  });
+
+  // Mobile menu toggle
+  const menuBtn = document.getElementById('mobile-menu-btn');
+  const mobileMenu = document.getElementById('mobile-menu');
+  menuBtn?.addEventListener('click', () => {
+    mobileMenu?.classList.toggle('hidden');
+  });
+</script>

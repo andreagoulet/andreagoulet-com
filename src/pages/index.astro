@@ -1,17 +1,328 @@
 ---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
 
+const testimonials = [
+  {
+    image: "/images/belle_walker.jpeg",
+    quote: "I was delightfully surprised by the level of depth Andrea provided in my Strategic Messaging Guide. I had been banging my head against the wall trying to revise my talk summaries and speaker website using ChatGPT. Even with those tools, there's no way I could have not gotten anywhere close to the quality of Andrea's results.",
+    name: "Belle Walker",
+    title: "CEO, Belleview Consulting",
+  },
+  {
+    image: "/images/judi_fox.jpeg",
+    quote: "Andrea's advisory sessions have been transformative for my business. She has a gift for deep listening and getting to the heart of what's really challenging you. She's also one of the few people I've met who can give harsh criticism in a way that feels compassionate and makes me want to take action.",
+    name: "Judi Fox",
+    title: "Founder, LinkedIn Business Accelerator Program",
+  },
+  {
+    image: "/images/nick-serfass.jpeg",
+    quote: "Andrea helped create a new roadmap for us in terms of how we would approach our policies, values, and strategic plan to make our organization more diverse and inclusive. This was a sensitive political tightrope to walk, but we got to a place where almost universally the board was supportive and proud of what we'd accomplished.",
+    name: "Nick Serfass",
+    title: "CEO, Richmond Technology Council",
+  },
+];
+
+const clientLogos = [
+  { src: "/images/wpSI@3x.png", alt: "Software Institute" },
+  { src: "/images/wpCDC@3x.png", alt: "CDC" },
+  { src: "/images/wpLI@3x.png", alt: "LinkedIn" },
+  { src: "/images/wpANA@3x.png", alt: "ANA" },
+  { src: "/images/wpRVAtech@3x.png", alt: "RVA Tech" },
+  { src: "/images/wpC1@3x.png", alt: "Capital One" },
+  { src: "/images/wpGP@3x.png", alt: "Goulet Pens" },
+  { src: "/images/wpPE@3x.png", alt: "PE" },
+];
+
+const serviceCards = [
+  {
+    title: "Coaching",
+    description: "Ongoing private and group coaching to strengthen communication through real-world practice.",
+    bullets: [
+      "Regular private or group meetings",
+      "Dedicated channel for support between meetings",
+      "Community membership and events",
+    ],
+    buttonText: "Apply Now",
+    buttonHref: "/coaching-application/",
+  },
+  {
+    title: "Team Training",
+    description: "Adaptable workshops that help technical teams communicate with more ease and less friction.",
+    bullets: [
+      "Proven programs like Debugging Human Communication",
+      "Virtual or in-person delivery",
+      "Flexible formats to fit team needs and budgets",
+    ],
+    buttonText: "Explore Programs",
+    buttonHref: "/programs/",
+  },
+  {
+    title: "Keynotes",
+    description: "High-impact talks that inspire and provide practical skills for conferences, onsites, and company-wide events.",
+    bullets: [
+      "Signature keynote: Empathy as a Technical Skill",
+      "Additional topics available",
+      'Ideal for engineering summits and internal "tech days"',
+    ],
+    buttonText: "Book Your Event",
+    buttonHref: "/contact/",
+  },
+];
+
+const programCards = [
+  {
+    title: "Creating an Agile Culture",
+    description: "Enhance productivity through empathy, cross-functional collaboration, and collaboration.",
+    href: "/creating-an-agile-culture/",
+    color: "#FF646D",
+  },
+  {
+    title: "Collaborative Communication",
+    description: "Build communication skills and systems that supercharge your team's performance.",
+    href: "/collaborative-communication/",
+    color: "#FFCC02",
+  },
+  {
+    title: "Scale Without Chaos",
+    description: "Create the systems your growing team needs, without burning out or breaking what's working.",
+    href: "/scale-without-chaos/",
+    color: "#00DA9D",
+  },
+  {
+    title: "Productive Conflict",
+    description: "Turn tension into innovation from a framework that builds trust instead of breaking teams.",
+    href: "/productive-conflict/",
+    color: "#53D2D8",
+  },
+  {
+    title: "Debugging Human Communication",
+    description: "Engineer effective collaboration using the scientific principles of communication.",
+    href: "/debugging-human-systems/",
+    color: "#049BD2",
+  },
+  {
+    title: "Leading Through Change",
+    description: "Navigate uncertainty with clarity, and confidence\u2014so your team feels supported, not scattered.",
+    href: "/leading-through-change/",
+    color: "#AF80F9",
+  },
+];
 ---
 
 <html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="description" content="Empathy and Communication Training for Software Developers, Scientists, and Engineers" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet" />
+    <title>Andrea Goulet | Empathy and Communication Training for Software Developers, Scientists, and Engineers</title>
+  </head>
+  <body>
+    <Header />
+
+    <main>
+      <!-- ===== HERO SECTION ===== -->
+      <section class="bg-transparent">
+        <div class="max-w-[1280px] mx-auto px-8 py-12 lg:py-20">
+          <div class="flex flex-col lg:flex-row items-center gap-12 lg:gap-16">
+            <!-- Left: Content (3/5) -->
+            <div class="lg:w-3/5">
+              <p class="uppercase text-sm font-semibold tracking-[0.1em] text-navy mb-4">
+                Communication Training for Technical Minds
+              </p>
+              <p class="uppercase text-[1.2em] font-semibold tracking-[0.1em] text-navy mb-2">
+                Private &amp; Group Coaching · Team Training · Keynotes
+              </p>
+              <h1 class="text-4xl lg:text-[3.5em] font-semibold leading-[1.4em] mb-6">
+                Turn Your Complex Ideas into Clarity and Confidence
+              </h1>
+              <p class="text-[1.2em] leading-[1.8em] mb-8">
+                Andrea Goulet works with people who have technology, science, and engineering backgrounds to build their communication skills for public speaking, working relationships, stakeholder influence, and sales. Using an experiment-driven approach, you'll learn what works, what doesn't, and how to communicate in a way that consistently moves your work forward.
+              </p>
+              <a
+                href="/contact/"
+                class="inline-block bg-coral text-white font-bold text-sm uppercase tracking-[0.2em] rounded-full px-8 py-4 no-underline hover:opacity-90 transition-opacity"
+              >
+                Connect with Andrea
+              </a>
+            </div>
+
+            <!-- Right: Image (2/5) -->
+            <div class="lg:w-2/5">
+              <img
+                src="/images/andrea-goulet-1-full-1081x2157-tr.webp"
+                alt="Andrea Goulet full portrait"
+                class="w-full max-w-md mx-auto"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== SERVICES OVERVIEW ===== -->
+      <section class="bg-white">
+        <div class="max-w-[1280px] mx-auto px-8 py-16">
+          <h1 class="text-[3em] font-semibold leading-[1.4em] text-center mb-6">
+            Communication Training for Scientific Brains
+          </h1>
+          <p class="text-[1.3em] leading-[1.8em] text-center max-w-4xl mx-auto mb-12">
+            Scientific minds crave patterns, models, and evidence. Andrea helps you model human communication as a system that you can test and refine through experimentation and data collection. Some common goals her clients have include:
+          </p>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {[
+              {
+                title: "Public Speaking",
+                description: "Present your complex ideas with clarity and confidence on stages, video podcasts, and interviews.",
+              },
+              {
+                title: "Working Relationships",
+                description: "Build and nurture professional connections that make collaboration smoother, decisions faster, and work more enjoyable.",
+              },
+              {
+                title: "Sales & Stakeholder Influence",
+                description: "Make your ideas clear and credible so pitches land, customers buy, and projects get the green light.",
+              },
+            ].map((blurb) => (
+              <div class="border border-teal rounded p-8 text-center">
+                <h4 class="text-lg font-semibold uppercase tracking-[0.1em] mb-4 text-teal">
+                  {blurb.title}
+                </h4>
+                <p class="text-base leading-[1.8em]">{blurb.description}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== TESTIMONIALS ===== -->
+      <section class="bg-light-gray">
+        <div class="max-w-[1280px] mx-auto px-8 py-16">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {testimonials.map((t) => (
+              <div class="bg-white rounded-[30px] p-8 shadow-[0px_2px_18px_0px_rgba(0,0,0,0.3)]">
+                <div class="flex items-center gap-4 mb-6">
+                  <img
+                    src={t.image}
+                    alt={t.name}
+                    class="w-16 h-16 rounded-full object-cover"
+                  />
+                  <div>
+                    <p class="font-semibold text-navy m-0">{t.name}</p>
+                    <p class="text-sm text-dark-gray m-0">{t.title}</p>
+                  </div>
+                </div>
+                <p class="text-base leading-[1.8em] italic">"{t.quote}"</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== FEATURED CLIENTS ===== -->
+      <section class="bg-white relative">
+        <!-- Teal triangle divider -->
+        <div class="w-full overflow-hidden leading-none">
+          <svg viewBox="0 0 1440 60" preserveAspectRatio="none" class="w-full h-[60px]">
+            <polygon points="720,0 1440,60 0,60" fill="#53D2D8" />
+          </svg>
+        </div>
+        <div class="max-w-[1280px] mx-auto px-8 py-12">
+          <h5 class="text-[1.5em] font-light uppercase tracking-[0.1em] text-gray text-center mb-10">
+            Featured Clients &amp; Collaborations
+          </h5>
+          <div class="flex flex-wrap items-center justify-center gap-8 lg:gap-12">
+            {clientLogos.map((logo) => (
+              <img
+                src={logo.src}
+                alt={logo.alt}
+                class="h-12 lg:h-16 w-auto object-contain opacity-80 hover:opacity-100 transition-opacity"
+              />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== SERVICE CARDS (Coaching / Training / Keynotes) ===== -->
+      <section class="bg-white">
+        <div class="max-w-[1280px] mx-auto px-8 py-16">
+          <h2 class="text-[2em] font-semibold uppercase tracking-[0.1em] text-center mb-4">
+            Measurable Improvement through Experimentation
+          </h2>
+          <p class="text-[1.2em] leading-[1.8em] text-center max-w-4xl mx-auto mb-12">
+            Build your communication skills with a structured and data-informed approach inspired by the scientific method. Together, we'll hone in on hypotheses, success criteria, and data collection to help you track your progress from real-world feedback.
+          </p>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {serviceCards.map((card) => (
+              <div class="border-4 border-teal bg-white rounded p-8 flex flex-col">
+                <h2 class="text-[1.6em] font-semibold uppercase tracking-[0.1em] mb-4">
+                  {card.title}
+                </h2>
+                <p class="text-base leading-[1.8em] mb-4">{card.description}</p>
+                <ul class="list-disc pl-5 mb-8 flex-1">
+                  {card.bullets.map((bullet) => (
+                    <li class="text-base leading-[1.8em] mb-1">{bullet}</li>
+                  ))}
+                </ul>
+                <a
+                  href={card.buttonHref}
+                  class="inline-block bg-yellow text-navy font-bold text-sm uppercase tracking-[0.2em] rounded-full px-8 py-4 no-underline hover:opacity-90 transition-opacity text-center"
+                >
+                  {card.buttonText}
+                </a>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== SIGNATURE PROGRAMS INTRO ===== -->
+      <section class="bg-white border-t-2 border-teal">
+        <div class="max-w-[1280px] mx-auto px-8 pt-24 pb-4">
+          <p class="text-[1em] font-semibold uppercase tracking-[0.1em] text-purple-soft mb-4">
+            Signature programs
+          </p>
+          <h1 class="text-[3em] font-semibold leading-[1.4em] mb-6">
+            Actionable frameworks for better communication, culture, and collaboration.
+          </h1>
+          <p class="text-[1.2em] leading-[1.8em] max-w-5xl">
+            Each program is designed to help your team build the internal clarity and alignment needed to thrive. Whether you're scaling fast, navigating change, or improving cross-functional collaboration, these sessions equip your people with tools that are practical, research-informed, and deeply human.
+          </p>
+        </div>
+      </section>
+
+      <!-- ===== PROGRAM CARDS GRID ===== -->
+      <section class="bg-white">
+        <div class="max-w-[1280px] mx-auto px-8 py-4 pb-16">
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {programCards.map((program) => (
+              <a
+                href={program.href}
+                class="block bg-white p-6 no-underline hover:shadow-lg transition-shadow"
+                style={`border-left: 4px solid ${program.color};`}
+              >
+                <h3 class="text-xl font-semibold mb-3 text-navy">{program.title}</h3>
+                <p class="text-base leading-[1.8em] text-navy mb-4">{program.description}</p>
+                <p
+                  class="text-[0.8em] font-semibold uppercase tracking-[0.1em]"
+                  style={`color: ${program.color};`}
+                >
+                  Program Details &gt;
+                </p>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <Footer />
+  </body>
 </html>

@@ -1,0 +1,96 @@
+---
+const programLinks = [
+  { name: "Creating an Agile Culture", href: "/creating-an-agile-culture/" },
+  { name: "Collaborative Communication", href: "/collaborative-communication/" },
+  { name: "Scale Without Chaos", href: "/scale-without-chaos/" },
+  { name: "Productive Conflict", href: "/productive-conflict/" },
+  { name: "Debugging Human Systems", href: "/debugging-human-systems/" },
+  { name: "Leading Through Change", href: "/leading-through-change/" },
+];
+
+const serviceLinks = [
+  { name: "Apply for Coaching", href: "/coaching-application/", external: true },
+  { name: "Team Training", href: "/programs/", external: true },
+  { name: "Book a Keynote", href: "/contact/", external: true },
+];
+
+const connectLinks = [
+  { name: "About", href: "/about/" },
+  { name: "Follow Me on LinkedIn", href: "https://www.linkedin.com/in/andreamgoulet", external: true },
+  { name: "Media Inquiries", href: "/contact/" },
+];
+---
+
+<footer class="bg-teal">
+  <div class="max-w-[1280px] mx-auto px-8 py-12">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+      <!-- Programs -->
+      <div>
+        <h5 class="text-xl font-semibold text-navy mb-4">Programs</h5>
+        <ul class="list-none p-0 m-0 flex flex-col gap-2">
+          {programLinks.map((link) => (
+            <li>
+              <a href={link.href} class="text-navy text-sm no-underline hover:underline">{link.name}</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Services -->
+      <div>
+        <h5 class="text-xl font-semibold text-navy mb-4">Services</h5>
+        <ul class="list-none p-0 m-0 flex flex-col gap-2">
+          {serviceLinks.map((link) => (
+            <li>
+              <a
+                href={link.href}
+                class="text-navy text-sm no-underline hover:underline"
+                target={link.external ? "_blank" : undefined}
+                rel={link.external ? "noopener noreferrer" : undefined}
+              >
+                {link.name}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Connect -->
+      <div>
+        <h5 class="text-xl font-semibold text-navy mb-4">Connect</h5>
+        <ul class="list-none p-0 m-0 flex flex-col gap-2">
+          {connectLinks.map((link) => (
+            <li>
+              <a
+                href={link.href}
+                class="text-navy text-sm no-underline hover:underline"
+                target={link.external ? "_blank" : undefined}
+                rel={link.external ? "noopener noreferrer" : undefined}
+              >
+                {link.name}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Headshot -->
+      <div class="flex justify-center lg:justify-end">
+        <img
+          src="/images/andrea-goulet-1-headshot-500x500-1.jpg"
+          alt="Andrea Goulet head shot. She has short hair, brown eyes, and is looking directly at the camera with her head tilted and a close mouthed smile."
+          class="w-48 h-48 rounded-full object-cover"
+        />
+      </div>
+    </div>
+
+    <!-- Bottom row -->
+    <div class="border-t border-navy/20 mt-10 pt-6 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-navy">
+      <p class="m-0">Copyright &copy; Andrea Goulet 2026. All rights reserved.</p>
+      <div class="flex gap-6">
+        <a href="/terms-and-conditions/" class="text-navy no-underline hover:underline">Terms &amp; Conditions</a>
+        <a href="/privacy-policy/" class="text-navy no-underline hover:underline">Privacy Policy</a>
+      </div>
+    </div>
+  </div>
+</footer>
